@@ -1,0 +1,17 @@
+
+
+
+import pymongo
+
+# Establish connection
+con = pymongo.MongoClient("mongodb://localhost:27017/")
+
+# Create database and collection
+db = con["College"]
+col = db["Student"]
+
+# 1. InsertOne
+col.insert_one({"name": "Rahul", "age": 20})
+print("One record inserted")
+
+
