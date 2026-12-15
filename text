@@ -1,6 +1,9 @@
 
 
 
+pip install pymongo
+
+
 import pymongo
 
 # Establish connection
@@ -14,4 +17,44 @@ col = db["Student"]
 col.insert_one({"name": "Rahul", "age": 20})
 print("One record inserted")
 
+# 2. InsertMany
+col.insert_many([
+    {"name": "Amit", "age": 21},
+    {"name": "Priya", "age": 22}
+])
+print("Multiple records inserted")
+
+# 3. Find
+print("All Records:")
+for x in col.find():
+    print(x)
+
+# 4. FindOne
+print("Single Record:")
+print(col.find_one({"name": "Rahul"}))
+
+# 5. UpdateOne
+col.update_one(
+    {"name": "Rahul"},
+    {"$set": {"age": 25}}
+)
+print("One record updated")
+
+# 6. UpdateMany
+col.update_many(
+    {"age": 21},
+    {"$set": {"age": 23}}
+)
+print("Multiple records updated")
+
+# 7. DeleteOne
+col.delete_one({"name": "Rahul"})
+print("One record deleted")
+
+# 8. DeleteMany
+col.delete_many({"age": 23})
+print("Multiple records deleted")
+
+# Close connection
+con.close()
 
